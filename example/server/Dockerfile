@@ -1,4 +1,4 @@
-FROM golang:1.27.3-alpine AS builder
+FROM golang:1.27.4-alpine AS builder
 
 WORKDIR /go/server
 
@@ -6,7 +6,7 @@ COPY . .
 
 RUN CGO_ENABLED=0 go build -o /server ./main.go
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 COPY --from=builder /server /usr/bin/server
 

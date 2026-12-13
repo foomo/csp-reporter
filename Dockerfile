@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM golang:1.27.3-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine AS builder
 
 WORKDIR /go/csp-reporter
 
@@ -12,7 +12,7 @@ ARG TARGETARCH
 
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags "-s -w" -o /service ./cmd/reporter
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 COPY --from=builder /service /usr/bin/service
 
